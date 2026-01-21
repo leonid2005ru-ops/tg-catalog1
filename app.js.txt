@@ -1,0 +1,21 @@
+const tg = window.Telegram.WebApp;
+tg.expand();
+
+const products = [
+  "Цемент М500",
+  "Штукатурка"
+];
+
+const div = document.getElementById("content");
+
+products.forEach(item => {
+  const btn = document.createElement("button");
+  btn.innerText = item;
+  btn.style.display = "block";
+  btn.style.margin = "10px 0";
+  btn.onclick = () => {
+    tg.sendData("Заказ: " + item);
+    tg.close();
+  };
+  div.appendChild(btn);
+});
